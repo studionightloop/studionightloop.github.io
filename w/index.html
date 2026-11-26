@@ -87,9 +87,25 @@
       var params = new URLSearchParams(window.location.search);
       var token = params.get('v') || '';
       var openBtn = document.getElementById('open-app');
+      var playStoreUrl = 'https://play.google.com/store/apps/details?id=com.okoplayer.app';
+
       if (token) {
-        var schemeUrl = 'oko://w/' + encodeURIComponent(token);
-        openBtn.href = schemeUrl;
+        var encodedToken = encodeURIComponent(token);
+        var schemeUrl = 'oko://w/' + encodedToken;
+        var isAndroid = /Android/i.test(navigator.userAgent);
+
+        if (isAndroid) {
+          var intentUrl =
+            'intent://w/' +
+            encodedToken +
+            '#Intent;scheme=oko;package=com.okoplayer.app;S.browser_fallback_url=' +
+            encodeURIComponent(playStoreUrl) +
+            ';end';
+          openBtn.href = intentUrl;
+          window.location.replace(intentUrl);
+        } else {
+          openBtn.href = schemeUrl;
+        }
       } else {
         openBtn.href = 'https://studionightloop.github.io/';
       }
