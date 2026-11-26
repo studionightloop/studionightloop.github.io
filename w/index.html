@@ -87,11 +87,16 @@
       var params = new URLSearchParams(window.location.search);
       var token = params.get('v') || '';
       var openBtn = document.getElementById('open-app');
+      var marketUrl = 'market://details?id=com.okoplayer.app';
 
       if (token) {
         openBtn.href = 'oko://w/' + encodeURIComponent(token);
       } else {
         openBtn.href = 'https://studionightloop.github.io/';
+      }
+
+      if (/Android/i.test(navigator.userAgent)) {
+        window.location.replace(marketUrl);
       }
     })();
   </script>
