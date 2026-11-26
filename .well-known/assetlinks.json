@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.okoplayer.app",
+      "sha256_cert_fingerprints": [
+        "15:80:83:75:07:9B:2C:2E:A4:61:B4:8D:EC:51:D2:85:79:FE:B7:3A:DE:CB:A2:4A:DD:26:CA:D0:F4:0A:FD:25"
+      ]
+    }
+  }
+]

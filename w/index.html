@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Watch on oko</title>
+  <meta name="description" content="Open this movie or series directly in the oko BDIX media player app." />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Watch on oko" />
+  <meta property="og:description" content="Stream or download this title on oko — your BDIX media browser & player." />
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #0a0a0f;
+      color: #e0e0e0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .card {
+      max-width: 420px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      padding: 36px 28px;
+      text-align: center;
+    }
+    .logo {
+      width: 72px;
+      height: 72px;
+      border-radius: 18px;
+      margin-bottom: 20px;
+      object-fit: cover;
+    }
+    h1 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 10px;
+    }
+    p {
+      font-size: 0.95rem;
+      line-height: 1.6;
+      color: #a0a0b0;
+      margin-bottom: 28px;
+    }
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 14px 20px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: opacity 0.2s, transform 0.15s;
+      margin-bottom: 12px;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      background: #7b68ee;
+      color: #fff;
+    }
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.08);
+      color: #e0e0e0;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      margin-bottom: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <img src="../assets/icon.png" alt="oko" class="logo" onerror="this.style.display='none'" />
+    <h1>Watch on oko</h1>
+    <p>Open this link in the <strong>oko</strong> app to view details, stream, or download on your BDIX network.</p>
+    <a id="open-app" href="#" class="btn btn-primary">Open in oko</a>
+    <a href="https://play.google.com/store/apps/details?id=com.okoplayer.app" class="btn btn-secondary">Get oko on Google Play</a>
+  </div>
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var token = params.get('v') || '';
+      var openBtn = document.getElementById('open-app');
+      if (token) {
+        var schemeUrl = 'oko://w/' + encodeURIComponent(token);
+        openBtn.href = schemeUrl;
+      } else {
+        openBtn.href = 'https://studionightloop.github.io/';
+      }
+    })();
+  </script>
+</body>
+</html>
