@@ -1,11 +1,17 @@
 [
   {
-    "relation": ["delegate_permission/common.handle_all_urls"],
+    "relation": [
+      "delegate_permission/common.handle_all_urls",
+      "delegate_permission/common.get_login_creds"
+    ],
     "target": {
       "namespace": "android_app",
       "package_name": "com.okoplayer.app",
       "sha256_cert_fingerprints": [
-        "15:80:83:75:07:9B:2C:2E:A4:61:B4:8D:EC:51:D2:85:79:FE:B7:3A:DE:CB:A2:4A:DD:26:CA:D0:F4:0A:FD:25"
+        "15:80:83:75:07:9B:2C:2E:A4:61:B4:8D:EC:51:D2:85:79:FE:B7:3A:DE:CB:A2:4A:DD:26:CA:D0:F4:0A:FD:25",
+        "42:8B:A9:01:A1:0D:9B:89:45:AF:C3:B3:D2:FB:9A:58:D0:61:DF:D2:2C:A5:FB:4F:A7:0B:DA:13:CF:31:EA:1C",
+        "B2:2D:C4:E1:18:14:3E:98:F0:30:F9:59:A1:14:83:EC:3B:13:79:47:C0:C3:3C:55:2E:83:F3:8D:DD:28:61:81",
+        "9B:79:7C:23:93:03:0E:D2:EA:C5:6E:EA:08:D6:7D:67:85:0C:C5:4C:23:44:33:54:F3:C1:F5:97:31:F1:36:09"
       ]
     }
   }
